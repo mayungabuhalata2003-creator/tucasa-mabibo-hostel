@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Ratiba za Ibada - TUCASA{% endblock %}
+{% block content %}
+<h3 class="page-heading">Ratiba za Ibada</h3>
+<p class="page-subtext">Ratiba ya kila wiki ya ibada na maombi TUCASA - Mabibo Hostel.</p>
+
+<div class="card-tucasa p-4">
+    <table class="table table-tucasa align-middle mb-0">
+        <thead>
+            <tr><th>Siku</th><th>Muda</th><th>Shughuli</th></tr>
+        </thead>
+        <tbody>
+        {% for item in schedule %}
+            <tr>
+                <td class="fw-semibold">{{ item.siku }}</td>
+                <td>{{ item.muda }}</td>
+                <td>{{ item.shughuli }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

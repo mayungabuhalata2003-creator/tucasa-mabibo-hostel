@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}TUCASA Mabibo Hostel - Karibu{% endblock %}
+{% block content_public %}
+<div class="landing-hero">
+    <div class="landing-nav">
+        <div class="brand">
+            {% if site_logo %}
+                <img src="{{ url_for('static', filename=site_logo) }}" alt="TUCASA" style="width:38px;height:38px;border-radius:10px;object-fit:cover;">
+            {% else %}
+                <div class="icon-badge"><i class="bi bi-cross"></i></div>
+            {% endif %}
+            TUCASA
+        </div>
+        <div>
+            <a href="{{ url_for('auth.login') }}" class="btn-tucasa-outline btn btn-sm me-2">Ingia</a>
+            <a href="{{ url_for('auth.signup') }}" class="btn-tucasa-primary btn btn-sm">Jisajili</a>
+        </div>
+    </div>
+
+    <div class="landing-hero-body">
+        <div class="row w-100 align-items-center">
+            <div class="col-lg-8">
+                <h1>Tanzania Union Christian <span class="highlight">Adventist Students</span> Association</h1>
+                <p class="lead-text">Mfumo rasmi wa usajili na uongozi wa TUCASA, Chuo Kikuu cha Dar es Salaam, Mabibo Hostel. Jiunge na jumuiya ya kiroho, shiriki matukio, na pata taarifa zote sehemu moja.</p>
+                <div class="landing-cta">
+                    <a href="{{ url_for('auth.signup') }}" class="btn-tucasa-primary btn">Jisajili Sasa <i class="bi bi-arrow-right"></i></a>
+                    <a href="{{ url_for('auth.login') }}" class="btn-tucasa-outline btn">Ingia kwenye Akaunti</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="landing-feature-strip">
+        <div class="feature-card">
+            <i class="bi bi-book"></i>
+            <h5>Mstari wa Biblia Kila Siku</h5>
+            <p>Pata mstari mpya wa Biblia kwenye dashibodi yako kila siku ukiingia.</p>
+        </div>
+        <div class="feature-card">
+            <i class="bi bi-whatsapp"></i>
+            <h5>Kikundi cha WhatsApp</h5>
+            <p>Jiunge moja kwa moja na kikundi cha TUCASA baada ya kujisajili.</p>
+        </div>
+        <div class="feature-card">
+            <i class="bi bi-megaphone"></i>
+            <h5>Matangazo na Matukio</h5>
+            <p>Fuatilia matangazo, ratiba za ibada, na matukio yajayo.</p>
+        </div>
+        <div class="feature-card">
+            <i class="bi bi-people"></i>
+            <h5>Uongozi na Jumuiya</h5>
+            <p>Fahamu viongozi wa TUCASA na wasiliana nao kwa urahisi.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

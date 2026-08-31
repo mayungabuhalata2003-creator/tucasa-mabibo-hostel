@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mipangilio - Admin{% endblock %}
+{% block content %}
+<h3 class="page-heading">Mipangilio ya Mfumo</h3>
+<p class="page-subtext">Hariri kiungo cha kikundi cha WhatsApp cha TUCASA.</p>
+
+<div class="card-tucasa p-4" style="max-width:600px;">
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.whatsapp_link.label(class="form-label") }}
+            {{ form.whatsapp_link(class="form-control" + (" is-invalid" if form.whatsapp_link.errors else "")) }}
+            {% for error in form.whatsapp_link.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+        </div>
+        {{ form.submit(class="btn btn-navy btn") }}
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TUCASA{% endblock %}
+{% block content %}
+<h3 class="page-heading">Karibu, {{ current_user.jina }} 👋</h3>
+<p class="page-subtext">Hii ndiyo dashibodi yako ya TUCASA - Mabibo Hostel.</p>
+
+<div class="verse-card mb-4">
+    <div class="verse-text">"{{ verse.text }}"</div>
+    <div class="verse-ref">— {{ verse.reference }}</div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card navy">
+            <i class="bi bi-people"></i>
+            <div class="stat-value">{{ total_members }}</div>
+            <div class="stat-label">Wanachama Waliosajiliwa</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card green">
+            <i class="bi bi-calendar-event"></i>
+            <div class="stat-value">{{ upcoming_events }}</div>
+            <div class="stat-label">Matukio Yajayo</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card blue">
+            <i class="bi bi-megaphone"></i>
+            <div class="stat-value">{{ recent_announcements|length }}</div>
+            <div class="stat-label">Matangazo Mapya</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-tucasa p-4">
+    <h5 class="fw-bold mb-3">Matangazo ya Hivi Karibuni</h5>
+    {% if recent_announcements %}
+        <ul class="list-group list-group-flush">
+        {% for a in recent_announcements %}
+            <li class="list-group-item px-0">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ a.title }}</strong>
+                    <small class="text-muted">{{ a.tarehe.strftime('%d %b %Y') }}</small>
+                </div>
+                <p class="mb-0 text-muted small">{{ a.content[:120] }}{% if a.content|length > 120 %}...{% endif %}</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted mb-0">Hakuna matangazo kwa sasa.</p>
+    {% endif %}
+</div>
+{% endblock %}

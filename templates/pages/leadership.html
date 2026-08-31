@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Uongozi - TUCASA{% endblock %}
+{% block content %}
+<h3 class="page-heading">Uongozi wa TUCASA</h3>
+<p class="page-subtext">Viongozi wa sasa wa TUCASA - Mabibo Hostel.</p>
+
+<div class="row g-3">
+    {% for leader in leaders %}
+    <div class="col-md-4">
+        <div class="card-tucasa p-3 text-center">
+            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:70px;height:70px;border-radius:50%;background:#eef2fb;">
+                <i class="bi bi-person-fill" style="font-size:1.8rem;color:#1e4fa3;"></i>
+            </div>
+            <h6 class="fw-bold mb-1">{{ leader.jina }}</h6>
+            <p class="text-muted small mb-0">{{ leader.wadhifa }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
